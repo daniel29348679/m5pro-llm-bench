@@ -1,0 +1,22 @@
+[
+  {
+    "label": "long_no_draft_16k",
+    "started_at": "2026-10-18T13:01:07-07:00",
+    "payload": {
+      "model": "nemotron-3.5-bolt:latest",
+      "prompt": "You are a senior staff engineer. Write a detailed technical design document for a high-throughput, low-latency HTTP request router. Cover: request lifecycle, connection handling (keep-alive, HTTP/2, HTTP/3), TLS termination strategies, load-balancing algorithms (round robin, least-connections, EWMA, P2C), health checking, retry/timeout/budget policies, circuit breaking, observability (structured logs, metrics, traces), graceful shutdown, zero-downtime deploys, rolling configuration reloads, backpressure, queue management, and resource isolation. Provide concrete pseudocode for the main hot path and discuss the performance trade-offs of each design decision in detail.",
+      "stream": true,
+      "keep_alive": "10m",
+      "options": {
+        "num_predict": 8,
+        "num_ctx": 16384,
+        "draft_num_predict": 0,
+        "temperature": 0,
+        "seed": 42
+      }
+    },
+    "ok": false,
+    "error": "HTTP 500: {\"error\":\"an error was encountered while running the model: unexpected EOF\"}",
+    "wall_s": 2.6596684169999207
+  }
+]

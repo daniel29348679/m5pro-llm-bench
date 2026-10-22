@@ -1,0 +1,578 @@
+[
+  {
+    "report": "llama-server-2026-10-18-125944.ips",
+    "captured_at": "2026-10-18 12:59:43.6908 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4784
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-125952.ips",
+    "captured_at": "2026-10-18 12:59:51.9170 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4936
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-125959.ips",
+    "captured_at": "2026-10-18 12:59:58.3506 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4939
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-130005.ips",
+    "captured_at": "2026-10-18 13:00:04.6551 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4941
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-130011.ips",
+    "captured_at": "2026-10-18 13:00:10.9084 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4946
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-130015.ips",
+    "captured_at": "2026-10-18 13:00:15.6541 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4950
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-130019.ips",
+    "captured_at": "2026-10-18 13:00:18.9038 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 4954
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  },
+  {
+    "report": "llama-server-2026-10-18-130110.ips",
+    "captured_at": "2026-10-18 13:01:09.7340 -0700",
+    "exception": {
+      "codes": "0x0000000000000001, 0x0000000000000000",
+      "rawCodes": [
+        1,
+        0
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 5000
+    },
+    "faulting_thread_frames": [
+      {
+        "symbol": "ggml_metal_pipeline_max_theads_per_threadgroup",
+        "offset": 12
+      },
+      {
+        "symbol": "ggml_metal_op_mul_mat_id",
+        "offset": 1068
+      },
+      {
+        "symbol": "ggml_metal_op_encode",
+        "offset": 2160
+      },
+      {
+        "symbol": "__ggml_metal_set_n_cb_block_invoke",
+        "offset": 180
+      },
+      {
+        "symbol": "ggml_metal_graph_compute",
+        "offset": 612
+      },
+      {
+        "symbol": "ggml_backend_sched_graph_compute_async",
+        "offset": 836
+      },
+      {
+        "symbol": "llama_context::graph_compute(ggml_cgraph*, bool)",
+        "offset": 180
+      },
+      {
+        "symbol": "llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)",
+        "offset": 516
+      },
+      {
+        "symbol": "llama_context::decode(llama_batch_ext const&)",
+        "offset": 2156
+      },
+      {
+        "symbol": "std::__1::__function::__func<server_context_impl::decode(int&, int)::'lambda'(), void ()>::operator()()",
+        "offset": 88
+      },
+      {
+        "symbol": "server_queue::yield_to_queue(std::__1::function<void ()>&&)",
+        "offset": 176
+      },
+      {
+        "symbol": "server_context_impl::decode(int&, int)",
+        "offset": 544
+      }
+    ]
+  }
+]

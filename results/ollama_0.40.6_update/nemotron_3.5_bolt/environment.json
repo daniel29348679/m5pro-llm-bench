@@ -1,0 +1,116 @@
+{
+  "author": "https://github.com/daniel29348679",
+  "captured_at": "2026-10-18T12:55:00-07:00",
+  "model": {
+    "name": "nemotron-3.5-bolt:latest",
+    "model": "nemotron-3.5-bolt:latest",
+    "modified_at": "2026-10-16T16:49:31.776728832-07:00",
+    "size": 24750264767,
+    "digest": "d6d3deeca27134af015d1ab4d57ee655dd6d624dbef4f5dfd18f4b54f76bb554",
+    "details": {
+      "parent_model": "nemotron-3.5-bolt:74b-a9b-iq2",
+      "format": "gguf",
+      "family": "nemotron_h_moe",
+      "families": [
+        "nemotron_h_moe"
+      ],
+      "parameter_size": "74.0B",
+      "quantization_level": "IQ2_XXS",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "ollama_version": "0.40.6",
+  "macos_version": "27.2",
+  "hardware": {
+    "chip_type": "Apple M5 Pro",
+    "machine_model": "Mac17,9",
+    "machine_name": "MacBook Pro",
+    "number_processors": "proc 18:6:12:0",
+    "physical_memory": "64 GB"
+  },
+  "python_version": "3.14.4",
+  "power_settings": "Battery Power:\n Sleep On Power Button 1\n powermode            0\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         10\n womp                 0\n networkoversleep     0\n sleep                1\n lessbright           1\n tcpkeepalive         1\n disksleep            10\nAC Power:\n Sleep On Power Button 1\n powermode            1\n standby              1\n ttyskeepawake        1\n hibernatemode        3\n powernap             1\n hibernatefile        /var/vm/sleepimage\n displaysleep         150\n womp                 1\n networkoversleep     0\n sleep                0\n tcpkeepalive         1\n disksleep            10",
+  "power_source": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23789667)\t80%; AC attached; not charging present: true",
+  "runtime_before": {
+    "models": []
+  },
+  "benchmark_script": "qwen3.6_benchmark_2026-05-06_run2/bench_v2.py",
+  "benchmark_script_sha256": "c29c844a6471ef37d1a4147e3c8029a804488b4e9e69182d98377047df868af0",
+  "protocol": {
+    "short_runs": 5,
+    "long_runs": 4,
+    "xlong_runs": 3,
+    "short_predict": 256,
+    "long_predict": 512,
+    "xlong_predict": 256,
+    "xlong_repeats": 28,
+    "xlong_num_ctx": 16384,
+    "short_long_num_ctx": "server/model default",
+    "temperature": 0,
+    "seed": 42,
+    "keep_alive": "10m",
+    "thinking": "model default (true)",
+    "draft_num_predict": "model default (7)",
+    "timeout_s": 600
+  },
+  "server_log_start_byte": 4293,
+  "server_config": "time=2026-10-18T11:57:40.557-07:00 level=INFO source=routes.go:2439 msg=\"server config\" env=\"map[HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:131072 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://0.0.0.0:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:${HOME}/.ollama/models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false http_proxy: https_proxy: no_proxy:]\"",
+  "command": "TZ=America/Los_Angeles caffeinate -i python3 -u qwen3.6_benchmark_2026-05-06_run2/bench_v2.py --models nemotron-3.5-bolt:latest --output-dir nemotron_3.5_bolt_benchmark_2026-10-18 --timeout 600",
+  "scope": "Single-request text throughput with original prompts and output limits; no quality or vision/tool evaluation.",
+  "runtime_short_long": {
+    "models": [
+      {
+        "name": "nemotron-3.5-bolt:latest",
+        "model": "nemotron-3.5-bolt:latest",
+        "size": 1843574864,
+        "digest": "d6d3deeca27134af015d1ab4d57ee655dd6d624dbef4f5dfd18f4b54f76bb554",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nemotron_h_moe",
+          "families": [
+            "nemotron_h_moe"
+          ],
+          "parameter_size": "74.0B",
+          "quantization_level": "IQ2_XXS"
+        },
+        "expires_at": "2026-10-18T13:05:23.892516-07:00",
+        "size_vram": 1843574864,
+        "context_length": 131072,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "historical_baseline": {
+    "directory": "../ollama_installed_benchmark_2026-06-07_after_update",
+    "ollama_version": "0.30.6",
+    "power_setting": "AC powermode=2 (recorded in prior report)",
+    "short_long_context": "default, not recorded as an explicit value",
+    "comparison_limit": "Historical reference only: runtime version, power mode, model/tokenizer, and default context differ."
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "contexts_from_runtime_logs": {
+    "short_long": 131072,
+    "xlong": 16384
+  },
+  "benchmark_script_sha256_at_completion": "eec19bafc11bc2d47b42e3376c2167dfbe0e1141a9a54da331d3b9a2d32dc9ea",
+  "metadata_note": "CLI projector metadata parsing was corrected after launch; report metadata is from the saved primary-model API response. Timings are unmodified.",
+  "diagnostic_note": "After preserving the default run, one long-prompt diagnostic requested num_ctx=16384, draft_num_predict=0, and num_predict=8. It failed with HTTP 500; the planned xlong diagnostic was skipped. No persistent runtime settings were changed.",
+  "publication": {
+    "author": "https://github.com/daniel29348679",
+    "published_benchmark_script": "../../../bench.py",
+    "published_benchmark_script_sha256": "cb8caf15dd5796d85fd242324e23199ddcb601aa294ff0bfb48b84d293458571",
+    "reproduction_command": "TZ=America/Los_Angeles caffeinate -i python3 -u bench.py --models nemotron-3.5-bolt:latest --output-dir results/ollama_0.40.6_update/nemotron_3.5_bolt --timeout 600",
+    "note": "Original October 18 commands and script hashes are retained above. Home-directory paths in public evidence copies are replaced with ${HOME}; timing and model counters are unchanged."
+  }
+}

@@ -1,0 +1,153 @@
+time=2026-10-18T12:55:03.182-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52240 --host 127.0.0.1 --no-webui --offline -c 131072 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 131072
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 131072
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 18
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 14, memory_seq_rm [14, end)
+slot print_timing: id  0 | task 0 | prompt eval time =    1187.34 ms /    18 tokens (   65.96 ms per token,    15.16 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =     752.09 ms /     8 tokens (  107.44 ms per token,     9.31 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    1939.42 ms /    26 tokens
+slot print_timing: id  0 | task 0 | draft acceptance = 0.71429 (    5 accepted /     7 generated), mean len =  3.50
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    1      2      2, #gen drafts =      2, #acc drafts =     2, #gen tokens =      7, #acc tokens =     5, #mean acc len = 3.50, #acc rate/pos = (1.000, 0.500, 0.500, 0.500), dur(b,g,a) = 0.002, 162.689, 0.002 ms
+slot   operator(): id  0 | task 5 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 5 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 5 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 5 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 5 | prompt eval time =    1767.44 ms /    32 tokens (   55.23 ms per token,    18.11 tokens per second)
+slot print_timing: id  0 | task 5 |        eval time =   10159.00 ms /    64 tokens (  161.25 ms per token,     6.20 tokens per second)
+slot print_timing: id  0 | task 5 |       total time =   11926.44 ms /    96 tokens
+slot print_timing: id  0 | task 5 | draft acceptance = 0.48454 (   47 accepted /    97 generated), mean len =  4.13
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    2     17     17, #gen drafts =     17, #acc drafts =    16, #gen tokens =    104, #acc tokens =    52, #mean acc len = 4.06, #acc rate/pos = (0.941, 0.588, 0.471, 0.412, 0.294, 0.235, 0.118), dur(b,g,a) = 0.004, 1437.503, 0.005 ms
+slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 24 | restored context checkpoint (pos_min = 27, pos_max = 27, n_tokens = 28, n_past = 28, size = 164.826 MiB)
+slot   operator(): id  0 | task 24 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 24 | prompt eval time =     370.26 ms /     4 tokens (   92.57 ms per token,    10.80 tokens per second)
+slot print_timing: id  0 | task 24 |        eval time =   49765.33 ms /   256 tokens (  195.16 ms per token,     5.12 tokens per second)
+slot print_timing: id  0 | task 24 |       total time =   50135.59 ms /   260 tokens
+slot print_timing: id  0 | task 24 | draft acceptance = 0.36255 (  182 accepted /   502 generated), mean len =  3.49
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    3     90     90, #gen drafts =     90, #acc drafts =    76, #gen tokens =    606, #acc tokens =   234, #mean acc len = 3.60, #acc rate/pos = (0.844, 0.600, 0.400, 0.300, 0.211, 0.144, 0.100), dur(b,g,a) = 0.005, 7623.369, 0.016 ms
+slot   operator(): id  0 | task 99 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 99 | restored context checkpoint (pos_min = 27, pos_max = 27, n_tokens = 28, n_past = 28, size = 164.826 MiB)
+slot   operator(): id  0 | task 99 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 99 | prompt eval time =     402.17 ms /     4 tokens (  100.54 ms per token,     9.95 tokens per second)
+slot print_timing: id  0 | task 99 |        eval time =   51995.55 ms /   256 tokens (  203.90 ms per token,     4.90 tokens per second)
+slot print_timing: id  0 | task 99 |       total time =   52397.71 ms /   260 tokens
+slot print_timing: id  0 | task 99 | draft acceptance = 0.36255 (  182 accepted /   502 generated), mean len =  3.49
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    4    163    163, #gen drafts =    163, #acc drafts =   136, #gen tokens =   1108, #acc tokens =   416, #mean acc len = 3.55, #acc rate/pos = (0.834, 0.601, 0.393, 0.288, 0.202, 0.135, 0.098), dur(b,g,a) = 0.008, 14144.070, 0.033 ms
+slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 174 | restored context checkpoint (pos_min = 27, pos_max = 27, n_tokens = 28, n_past = 28, size = 164.826 MiB)
+slot   operator(): id  0 | task 174 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 174 | prompt eval time =     335.31 ms /     4 tokens (   83.83 ms per token,    11.93 tokens per second)
+slot print_timing: id  0 | task 174 |        eval time =   51425.23 ms /   256 tokens (  201.67 ms per token,     4.96 tokens per second)
+slot print_timing: id  0 | task 174 |       total time =   51760.54 ms /   260 tokens
+slot print_timing: id  0 | task 174 | draft acceptance = 0.36255 (  182 accepted /   502 generated), mean len =  3.49
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    5    236    236, #gen drafts =    236, #acc drafts =   196, #gen tokens =   1610, #acc tokens =   598, #mean acc len = 3.53, #acc rate/pos = (0.831, 0.602, 0.390, 0.284, 0.199, 0.131, 0.097), dur(b,g,a) = 0.010, 20488.939, 0.045 ms
+slot   operator(): id  0 | task 249 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 249 | restored context checkpoint (pos_min = 27, pos_max = 27, n_tokens = 28, n_past = 28, size = 164.826 MiB)
+slot   operator(): id  0 | task 249 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 249 | prompt eval time =     352.19 ms /     4 tokens (   88.05 ms per token,    11.36 tokens per second)
+slot print_timing: id  0 | task 249 |        eval time =   53117.76 ms /   256 tokens (  208.30 ms per token,     4.80 tokens per second)
+slot print_timing: id  0 | task 249 |       total time =   53469.96 ms /   260 tokens
+slot print_timing: id  0 | task 249 | draft acceptance = 0.36255 (  182 accepted /   502 generated), mean len =  3.49
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    6    309    309, #gen drafts =    309, #acc drafts =   256, #gen tokens =   2112, #acc tokens =   780, #mean acc len = 3.52, #acc rate/pos = (0.828, 0.602, 0.388, 0.282, 0.197, 0.129, 0.097), dur(b,g,a) = 0.013, 27024.351, 0.065 ms
+slot   operator(): id  0 | task 324 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 32
+slot   operator(): id  0 | task 324 | restored context checkpoint (pos_min = 27, pos_max = 27, n_tokens = 28, n_past = 28, size = 164.826 MiB)
+slot   operator(): id  0 | task 324 | cached n_tokens = 28, memory_seq_rm [28, end)
+slot print_timing: id  0 | task 324 | prompt eval time =     334.16 ms /     4 tokens (   83.54 ms per token,    11.97 tokens per second)
+slot print_timing: id  0 | task 324 |        eval time =   51462.05 ms /   256 tokens (  201.81 ms per token,     4.96 tokens per second)
+slot print_timing: id  0 | task 324 |       total time =   51796.21 ms /   260 tokens
+slot print_timing: id  0 | task 324 | draft acceptance = 0.36255 (  182 accepted /   502 generated), mean len =  3.49
+spec common_specu: statistics     draft-dflash: #calls(b,g,a) =    7    382    382, #gen drafts =    382, #acc drafts =   316, #gen tokens =   2614, #acc tokens =   962, #mean acc len = 3.52, #acc rate/pos = (0.827, 0.602, 0.387, 0.280, 0.196, 0.128, 0.097), dur(b,g,a) = 0.015, 33453.298, 0.080 ms
+slot   operator(): id  0 | task 399 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 160
+slot   operator(): id  0 | task 399 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 399 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 12:59:43 | 500 |    77.00825ms |             ::1 | POST     "/api/generate"
+time=2026-10-18T12:59:43.645-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:43.645-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:43.703-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52448 --host 127.0.0.1 --no-webui --offline -c 131072 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 131072
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 131072
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 160
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 12:59:51 | 500 |  8.212694667s |             ::1 | POST     "/api/generate"
+time=2026-10-18T12:59:51.859-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:51.859-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:51.915-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52493 --host 127.0.0.1 --no-webui --offline -c 131072 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 131072
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 131072
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 160
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 12:59:58 | 500 |     6.440613s |             ::1 | POST     "/api/generate"
+time=2026-10-18T12:59:58.304-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:58.304-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T12:59:58.356-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52531 --host 127.0.0.1 --no-webui --offline -c 131072 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 131072
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 131072
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 160
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 13:00:04 | 500 |   6.30009675s |             ::1 | POST     "/api/generate"
+time=2026-10-18T13:00:04.663-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52566 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 16384
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 16384
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 11321
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 13:00:10 | 500 |  6.247975958s |             ::1 | POST     "/api/generate"
+time=2026-10-18T13:00:10.859-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T13:00:10.860-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T13:00:10.911-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52600 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 16384
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 16384
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 11321
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 13:00:15 | 500 |   4.74821925s |             ::1 | POST     "/api/generate"
+time=2026-10-18T13:00:15.608-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T13:00:15.609-07:00 level=WARN source=llama_server.go:1237 msg="llama-server process no longer running" sys=11 string="signal: segmentation fault"
+time=2026-10-18T13:00:15.674-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52627 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --spec-type draft-dflash --spec-draft-n-max 7 --spec-draft-model ${HOME}/.ollama/models/blobs/sha256-080e1ea41c9562a7804dbf30c6fbd4d17e216c6b8ff666f88e6edb1816010194 --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 16384
+load_tensors: offloaded 6/6 layers to GPU
+llama_context: n_ctx                 = 16384
+srv    load_model: speculative decoding context initialized
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 11321
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 13:00:18 | 500 |  3.248076916s |             ::1 | POST     "/api/generate"
+time=2026-10-18T13:01:07.108-07:00 level=INFO source=llama_server.go:457 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ${HOME}/.ollama/models/blobs/sha256-91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75 --port 52677 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj ${HOME}/.ollama/models/blobs/sha256-0ee891eadc7bf0cae6289b249c74eb1ef420534351f6ef8b64d49f0ca6a926b0 --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+load_tensors: offloaded 89/89 layers to GPU
+llama_context: n_ctx                 = 16384
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 160
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+ggml_metal_library_compile_pipeline: kernel not found in any metal library: base = 'kernel_mul_mm_id_map0_ne20_9', name = 'kernel_mul_mm_id_map0_ne20_9_ne02=240'
+[GIN] 2026/10/18 - 13:01:09 | 500 |  2.645979375s |       127.0.0.1 | POST     "/api/generate"

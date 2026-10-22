@@ -28,6 +28,12 @@ All throughput values are server-reported decode tokens/s; Ollama rows use `eval
 
 The leaderboard measures throughput, not response quality, reasoning accuracy, feature support, or memory efficiency. The older Ollama 0.21 suite remains available in [REPORT.md](./REPORT.md) but is not mixed into the current ranking.
 
+## Compatibility Check — Nemotron 3.5 Bolt (October 18, 2026)
+
+On Ollama 0.40.6, `nemotron-3.5-bolt:latest` (74B, IQ2_XXS, 24.75 GB) completed five short requests at **4.97 ± 0.11 tokens/s**. Every short request reached the 256-token limit while thinking and produced no final answer. All four long and three 16K-context requests failed with HTTP 500 after a missing Metal kernel caused the inference process to crash; a diagnostic with the drafter disabled also failed.
+
+The model's official documentation listed Apple Silicon / Metal as unsupported when checked on October 18. This incomplete run is excluded from the overall leaderboard. See the [full report](./results/ollama_0.40.6_update/nemotron_3.5_bolt/00_comparison.md), [sample JSON](./results/ollama_0.40.6_update/nemotron_3.5_bolt/nemotron-3.5-bolt_latest.json), and linked runtime evidence.
+
 ## Current Takeaways
 
 - **Fastest overall:** `qwen3.6:35b-a3b-mtp-q4_K_M` with the model-default `draft_num_predict=4`.

@@ -1,0 +1,6 @@
+{
+  "url": "https://ollama.com/library/nemotron-3.5-bolt",
+  "retrieved_at": "2026-10-18T13:02:15-07:00",
+  "section": "Compatibility",
+  "statement": "Apple Silicon / Metal is not currently supported."
+}

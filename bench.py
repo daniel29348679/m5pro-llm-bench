@@ -97,6 +97,9 @@ class Sample:
     total_duration_s: float = 0.0
     thinking_chars: int = 0
     response_chars: int = 0
+    done_reason: str | None = None
+    first_response_s: float | None = None
+    response: str = ""
 
     @property
     def gen_tps(self) -> float:
@@ -145,6 +148,8 @@ def get_model_info(model: str) -> dict[str, Any]:
         out = run(["ollama", "show", model], timeout=20)
         for raw in out.splitlines():
             line = raw.strip()
+            if line == "Projector":
+                break
             if line.startswith("architecture"):
                 info["architecture"] = line.split(None, 1)[1]
             elif line.startswith("parameters"):
@@ -235,8 +240,10 @@ def stream_generate(
     sample = Sample(prompt_label="?", ok=False)
     started = time.perf_counter()
     first_token_at: float | None = None
+    first_response_at: float | None = None
     thinking_chars = 0
     response_chars = 0
+    response_parts: list[str] = []
     final: dict[str, Any] = {}
 
     try:
@@ -248,15 +255,28 @@ def stream_generate(
                     chunk = json.loads(raw_line.decode("utf-8"))
                 except json.JSONDecodeError:
                     continue
+                if chunk.get("error"):
+                    raise RuntimeError(chunk["error"])
                 if first_token_at is None and (
                     chunk.get("response") or chunk.get("thinking")
                 ):
                     first_token_at = time.perf_counter()
+                if chunk.get("response"):
+                    if first_response_at is None:
+                        first_response_at = time.perf_counter()
+                    response_parts.append(chunk["response"])
                 thinking_chars += len(chunk.get("thinking") or "")
                 response_chars += len(chunk.get("response") or "")
                 if chunk.get("done"):
                     final = chunk
                     break
+            if not final.get("done"):
+                raise RuntimeError("Stream ended without a completion record")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        sample.error = f"HTTP {exc.code}: {body}"
+        sample.wall_total_s = time.perf_counter() - started
+        return sample
     except Exception as exc:  # noqa: BLE001
         sample.error = f"{type(exc).__name__}: {exc}"
         sample.wall_total_s = time.perf_counter() - started
@@ -273,6 +293,11 @@ def stream_generate(
     sample.total_duration_s = float(final.get("total_duration") or 0) / 1e9
     sample.thinking_chars = thinking_chars
     sample.response_chars = response_chars
+    sample.done_reason = final.get("done_reason")
+    sample.first_response_s = (
+        first_response_at - started if first_response_at is not None else None
+    )
+    sample.response = "".join(response_parts)
     return sample
 
 
