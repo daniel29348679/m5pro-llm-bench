@@ -6,7 +6,7 @@ This repository benchmarks local LLM throughput with [Ollama](https://ollama.com
 
 ## Current Leaderboard
 
-**Last updated:** August 17, 2026, with `mlx-community/Qwen3.8-27B-4bit` on oMLX 0.6.0.
+**Last updated:** December 4, 2026, with Qwen4-35B-A3B Abliterated Mix-33G on Ollama 0.40.21.
 
 Overall rank is determined by the arithmetic mean of short, long, and 11k-context decode throughput. Only the latest retained successful run for each model is included.
 
@@ -14,17 +14,18 @@ Overall rank is determined by the arithmetic mean of short, long, and 11k-contex
 |---:|---|---:|---:|---:|---:|---:|---|
 | **1** | `qwen3.6:35b-a3b-mtp-q4_K_M` | Ollama 0.30.6 | **86.79** | **87.97** | **79.94** | **84.90** | [draft-4 report](./results/ollama_0.30.6_update/mtp_draft4/qwen3.6_35b-a3b-mtp-q4_K_M.md) |
 | **2** | `nemotron-3.5-lightning:30b-mlx` | Ollama 0.32.9 | 68.36 | 70.01 | 64.69 | 67.69 | [Ollama 0.32.9 report](./results/ollama_0.32.9_update/installed/nemotron-3.5-lightning_30b-mlx.md) |
-| **3** | `qwen3.6:35b-a3b-coding-nvfp4` | Ollama 0.30.6 | 64.57 | 64.58 | 59.15 | 62.77 | [installed-model report](./results/ollama_0.30.6_update/installed/qwen3.6_35b-a3b-coding-nvfp4.md) |
-| **4** | `gemma4:26b-nvfp4` | Ollama 0.30.6 | 59.16 | 58.33 | 49.07 | 55.52 | [installed-model report](./results/ollama_0.30.6_update/installed/gemma4_26b-nvfp4.md) |
-| **5** | `qwen3.8:27b-mlx` | Ollama 0.32.13 | 34.25 | 32.79 | 34.38 | 33.81 | [Ollama report](./results/ollama_0.32.13_update/installed/qwen3.8_27b-mlx.md) |
-| **6** | `muse-glimmer:30b-mlx` | Ollama 0.32.7 | 24.05 | 26.30 | 24.74 | 25.03 | [Ollama 0.32.7 report](./results/ollama_0.32.7_update/installed/muse-glimmer_30b-mlx.md) |
-| **7** | `mlx-community/Qwen3.8-27B-4bit` | oMLX 0.6.0 | 26.28 | 22.81 | 19.88 | 22.99 | [oMLX report](./results/omlx_0.6.0/installed/qwen3.8_27b-4bit_mtp.md) |
-| **8** | `qwen3.6:27b-mtp-q4_K_M` | Ollama 0.30.6 | 17.41 | 20.62 | 15.77 | 17.93 | [draft-4 report](./results/ollama_0.30.6_update/mtp_draft4/qwen3.6_27b-mtp-q4_K_M.md) |
-| **9** | `gemma4:31b-nvfp4` | Ollama 0.30.6 | 10.41 | 10.27 | 9.14 | 9.94 | [installed-model report](./results/ollama_0.30.6_update/installed/gemma4_31b-nvfp4.md) |
+| **3** | `qwen4-35b-a3b-abliterated:mix-33g-mtp` | Ollama 0.40.21 | 68.28 | 66.06 | 61.78 | 65.38 | [MTP comparison](./results/ollama_0.40.21_update/qwen4_35b_a3b_abliterated/00_comparison.md) |
+| **4** | `qwen3.6:35b-a3b-coding-nvfp4` | Ollama 0.30.6 | 64.57 | 64.58 | 59.15 | 62.77 | [installed-model report](./results/ollama_0.30.6_update/installed/qwen3.6_35b-a3b-coding-nvfp4.md) |
+| **5** | `gemma4:26b-nvfp4` | Ollama 0.30.6 | 59.16 | 58.33 | 49.07 | 55.52 | [installed-model report](./results/ollama_0.30.6_update/installed/gemma4_26b-nvfp4.md) |
+| **6** | `qwen3.8:27b-mlx` | Ollama 0.32.13 | 34.25 | 32.79 | 34.38 | 33.81 | [Ollama report](./results/ollama_0.32.13_update/installed/qwen3.8_27b-mlx.md) |
+| **7** | `muse-glimmer:30b-mlx` | Ollama 0.32.7 | 24.05 | 26.30 | 24.74 | 25.03 | [Ollama 0.32.7 report](./results/ollama_0.32.7_update/installed/muse-glimmer_30b-mlx.md) |
+| **8** | `mlx-community/Qwen3.8-27B-4bit` | oMLX 0.6.0 | 26.28 | 22.81 | 19.88 | 22.99 | [oMLX report](./results/omlx_0.6.0/installed/qwen3.8_27b-4bit_mtp.md) |
+| **9** | `qwen3.6:27b-mtp-q4_K_M` | Ollama 0.30.6 | 17.41 | 20.62 | 15.77 | 17.93 | [draft-4 report](./results/ollama_0.30.6_update/mtp_draft4/qwen3.6_27b-mtp-q4_K_M.md) |
+| **10** | `gemma4:31b-nvfp4` | Ollama 0.30.6 | 10.41 | 10.27 | 9.14 | 9.94 | [installed-model report](./results/ollama_0.30.6_update/installed/gemma4_31b-nvfp4.md) |
 
 All throughput values are server-reported decode tokens/s; Ollama rows use `eval_count / eval_duration`, while the oMLX row uses `generation_tokens_per_second` from streaming usage. Higher is better.
 
-> **Comparability note:** current rows span multiple Ollama versions plus oMLX 0.6.0. The prompts, output limits, sample counts, power mode, and xlong context cap match, but runtime instrumentation, model packaging, quantization, and MTP implementation differ. Treat the table as a practical ranking rather than a strict runtime shootout.
+> **Comparability note:** rows share the prompts, output limits, sample counts, and xlong context cap. Runtime versions, model packages, quantization, MTP settings, and power modes vary. The Qwen4 run used Automatic power mode on AC and a 16K context for all cases.
 
 The leaderboard measures throughput, not response quality, reasoning accuracy, feature support, or memory efficiency. The older Ollama 0.21 suite remains available in [REPORT.md](./REPORT.md) but is not mixed into the current ranking.
 
@@ -40,11 +41,11 @@ The model's official documentation listed Apple Silicon / Metal as unsupported w
 - **Fastest model tested on Ollama 0.32.9:** `nemotron-3.5-lightning:30b-mlx`, ranked second overall.
 - **Fastest non-MTP Qwen:** `qwen3.6:35b-a3b-coding-nvfp4`.
 - **Fastest Gemma:** `gemma4:26b-nvfp4`.
-- **Latest run:** `mlx-community/Qwen3.8-27B-4bit` on oMLX 0.6.0, ranked seventh with a 22.99 tokens/s three-scenario average.
+- **Latest run:** Qwen4-35B-A3B Abliterated Mix-33G ranked third at 65.38 tokens/s with built-in MTP, a 15.9% decode gain over the same weights with MTP disabled.
 - **Qwen3.8 runtime result:** the tested Ollama package averaged 33.81 tokens/s; the tested oMLX target-plus-drafter pair averaged 22.99 tokens/s. They use different quantization and MTP packaging, so this is not a clean runtime-only comparison.
 - **Qwen MTP modes:** keep `draft_num_predict=4` for the older Qwen3.6 GGUF tags; Ollama's Qwen3.8 package uses an inline MTP head, while this oMLX setup uses a separate 250.9 MB MTP drafter with block size 3.
 
-## Latest Benchmark — oMLX `mlx-community/Qwen3.8-27B-4bit`
+## oMLX Benchmark — `mlx-community/Qwen3.8-27B-4bit`
 
 | Property | Result |
 |---|---|
@@ -69,8 +70,8 @@ The three-scenario decode average was **22.99 tokens/s** (26.28 short, 22.81 lon
 | 11k context | Approximately 10.8k–11.3k tokens with `num_ctx=16384` | 256 | 3 |
 
 - Test options: `temperature=0` and `seed=42`; Ollama runs also use `keep_alive=10m`.
-- Power mode: `pmset powermode=2` on AC power.
-- Sleep prevention: `caffeinate -dimsu` for the full run.
+- The prior leaderboard runs used High Power (`powermode=2`), and the Qwen4 run used Automatic (`powermode=0`) on AC.
+- Benchmark runs use `caffeinate` to prevent idle sleep.
 - Decode throughput: Ollama `eval_count / eval_duration`; oMLX streaming `generation_tokens_per_second`.
 - Prefill throughput: Ollama `prompt_eval_count / prompt_eval_duration`; oMLX streaming `prompt_tokens_per_second`.
 - TTFT: client-observed wall-clock time until the first streamed token.
@@ -101,6 +102,7 @@ See [REPORT.md](./REPORT.md) for the full historical comparison.
 
 ## Raw Results
 
+- [Ollama 0.40.21 Qwen4 Mix-33G MTP comparison](./results/ollama_0.40.21_update/qwen4_35b_a3b_abliterated/00_comparison.md)
 - [oMLX 0.6.0 `Qwen3.8-27B-4bit` result](./results/omlx_0.6.0/installed/00_comparison.md)
 - [Ollama 0.32.13 `qwen3.8:27b-mlx` result](./results/ollama_0.32.13_update/installed/00_comparison.md)
 - [Ollama 0.32.9 `nemotron-3.5-lightning:30b-mlx` result](./results/ollama_0.32.9_update/installed/00_comparison.md)

@@ -1,0 +1,68 @@
+Ollama 0.40.21 server log excerpts from the formal benchmark.
+Each tag starts with an 8-token load check and 64-token warmup.
+
+qwen4-35b-a3b-abliterated:mix-33g
+Smoke test placement (ollama ps): qwen4-35b-a3b-abliterated:mix-33g    be45c3e8578b    21 GB    100% GPU     16384 llamacpp
+
+time=2026-12-03T23:59:24.883-08:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ~/.ollama/models/blobs/sha256-3f21677a16d5177a5901701cd7f86680972b84541fdc41d906e1d90dd3538811 --port 50408 --host 127.0.0.1 --no-webui --offline -c 65536 -np 4 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn on -b 1024 -ub 1024 --context-shift --keep 4"
+llama_model_loader: - kv  23:              qwen4exp.nextn_predict_layers u32              = 1
+add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+load_tensors: offloaded 42/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+spec common_specu: no implementations specified for speculative decoding
+slot print_timing: id  0 | task 0 |        eval time =     125.80 ms /     8 tokens (   17.97 ms per token,    55.64 tokens per second)
+slot print_timing: id  0 | task 10 |        eval time =    1121.21 ms /    64 tokens (   17.80 ms per token,    56.19 tokens per second)
+slot print_timing: id  0 | task 76 |        eval time =    4508.22 ms /   256 tokens (   17.68 ms per token,    56.56 tokens per second)
+slot print_timing: id  0 | task 333 |        eval time =    4446.54 ms /   256 tokens (   17.44 ms per token,    57.35 tokens per second)
+slot print_timing: id  0 | task 590 |        eval time =    4514.59 ms /   256 tokens (   17.70 ms per token,    56.48 tokens per second)
+slot print_timing: id  0 | task 847 |        eval time =    4458.18 ms /   256 tokens (   17.48 ms per token,    57.20 tokens per second)
+slot print_timing: id  0 | task 1104 |        eval time =    4458.97 ms /   256 tokens (   17.49 ms per token,    57.19 tokens per second)
+slot print_timing: id  1 | task 1361 |        eval time =    9076.07 ms /   512 tokens (   17.76 ms per token,    56.30 tokens per second)
+slot print_timing: id  1 | task 1875 |        eval time =    8937.32 ms /   512 tokens (   17.49 ms per token,    57.18 tokens per second)
+slot print_timing: id  1 | task 2388 |        eval time =    8909.40 ms /   512 tokens (   17.44 ms per token,    57.36 tokens per second)
+slot print_timing: id  1 | task 2901 |        eval time =    9002.36 ms /   512 tokens (   17.62 ms per token,    56.76 tokens per second)
+slot print_timing: id  2 | task 3414 |        eval time =    4695.76 ms /   256 tokens (   18.41 ms per token,    54.30 tokens per second)
+slot print_timing: id  2 | task 3682 |        eval time =    4628.09 ms /   256 tokens (   18.15 ms per token,    55.10 tokens per second)
+slot print_timing: id  2 | task 3939 |        eval time =    4645.04 ms /   256 tokens (   18.22 ms per token,    54.90 tokens per second)
+
+qwen4-35b-a3b-abliterated:mix-33g-mtp
+Smoke test placement (ollama ps): qwen4-35b-a3b-abliterated:mix-33g-mtp    cea6d0e43420    21 GB    100% GPU     16384 llamacpp
+
+time=2026-12-04T00:00:52.440-08:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model ~/.ollama/models/blobs/sha256-3f21677a16d5177a5901701cd7f86680972b84541fdc41d906e1d90dd3538811 --port 50571 --host 127.0.0.1 --no-webui --offline -c 65536 -np 4 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-backend-sampling --flash-attn on -b 1024 -ub 1024 --context-shift --keep 4"
+llama_model_loader: - kv  23:              qwen4exp.nextn_predict_layers u32              = 1
+add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+load_tensors: offloaded 42/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+common_speculative_init_result: creating MTP draft context against the target model '~/.ollama/models/blobs/sha256-3f21677a16d5177a5901701cd7f86680972b84541fdc41d906e1d90dd3538811'
+spec common_specu: adding speculative implementation 'draft-mtp'
+srv    load_model: speculative decoding context initialized
+slot print_timing: id  0 | task 0 |        eval time =     114.77 ms /     8 tokens (   16.40 ms per token,    60.99 tokens per second)
+slot print_timing: id  0 | task 0 | draft acceptance = 0.50000 (    3 accepted /     6 generated), mean len =  2.00
+slot print_timing: id  0 | task 7 |        eval time =     910.43 ms /    64 tokens (   14.45 ms per token,    69.20 tokens per second)
+slot print_timing: id  0 | task 7 | draft acceptance = 0.56897 (   33 accepted /    58 generated), mean len =  2.14
+slot print_timing: id  0 | task 40 |        eval time =    3758.94 ms /   256 tokens (   14.74 ms per token,    67.84 tokens per second)
+slot print_timing: id  0 | task 40 | draft acceptance = 0.54098 (  132 accepted /   244 generated), mean len =  2.08
+slot print_timing: id  0 | task 165 |        eval time =    3741.49 ms /   256 tokens (   14.67 ms per token,    68.15 tokens per second)
+slot print_timing: id  0 | task 165 | draft acceptance = 0.54098 (  132 accepted /   244 generated), mean len =  2.08
+slot print_timing: id  0 | task 290 |        eval time =    3780.95 ms /   256 tokens (   14.83 ms per token,    67.44 tokens per second)
+slot print_timing: id  0 | task 290 | draft acceptance = 0.54098 (  132 accepted /   244 generated), mean len =  2.08
+slot print_timing: id  0 | task 415 |        eval time =    3730.75 ms /   256 tokens (   14.63 ms per token,    68.35 tokens per second)
+slot print_timing: id  0 | task 415 | draft acceptance = 0.54098 (  132 accepted /   244 generated), mean len =  2.08
+slot print_timing: id  0 | task 540 |        eval time =    3734.04 ms /   256 tokens (   14.64 ms per token,    68.29 tokens per second)
+slot print_timing: id  0 | task 540 | draft acceptance = 0.54098 (  132 accepted /   244 generated), mean len =  2.08
+slot print_timing: id  1 | task 665 |        eval time =    7826.27 ms /   512 tokens (   15.32 ms per token,    65.29 tokens per second)
+slot print_timing: id  1 | task 665 | draft acceptance = 0.51491 (  259 accepted /   503 generated), mean len =  2.03
+slot print_timing: id  1 | task 920 |        eval time =    7742.94 ms /   512 tokens (   15.15 ms per token,    66.00 tokens per second)
+slot print_timing: id  1 | task 920 | draft acceptance = 0.51491 (  259 accepted /   503 generated), mean len =  2.03
+slot print_timing: id  1 | task 1174 |        eval time =    7720.16 ms /   512 tokens (   15.11 ms per token,    66.19 tokens per second)
+slot print_timing: id  1 | task 1174 | draft acceptance = 0.51491 (  259 accepted /   503 generated), mean len =  2.03
+slot print_timing: id  1 | task 1428 |        eval time =    7711.70 ms /   512 tokens (   15.09 ms per token,    66.26 tokens per second)
+slot print_timing: id  1 | task 1428 | draft acceptance = 0.51491 (  259 accepted /   503 generated), mean len =  2.03
+slot print_timing: id  2 | task 1682 |        eval time =    4181.31 ms /   256 tokens (   16.40 ms per token,    60.99 tokens per second)
+slot print_timing: id  2 | task 1682 | draft acceptance = 0.48638 (  125 accepted /   257 generated), mean len =  1.97
+slot print_timing: id  2 | task 1825 |        eval time =    4108.98 ms /   256 tokens (   16.11 ms per token,    62.06 tokens per second)
+slot print_timing: id  2 | task 1825 | draft acceptance = 0.48638 (  125 accepted /   257 generated), mean len =  1.97
+slot print_timing: id  2 | task 1957 |        eval time =    4141.53 ms /   256 tokens (   16.24 ms per token,    61.57 tokens per second)
+slot print_timing: id  2 | task 1957 | draft acceptance = 0.48638 (  125 accepted /   257 generated), mean len =  1.97
